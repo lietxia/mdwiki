@@ -1,11 +1,9 @@
-(function ($) {
-    "use strict";
+/**
+ * Initialize the $.md namespace and core configuration.
+ */
+export function init() {
+    document.documentElement.classList.add("md-hidden-load");
 
-    // hide the whole page so we dont see the DOM flickering
-    // will be shown upon page load complete or error
-    $("html").addClass("md-hidden-load");
-
-    // register our $.md object
     $.md = function (method) {
         if ($.md.publicMethods[method]) {
             return $.md.publicMethods[method].apply(
@@ -13,10 +11,10 @@
                 Array.prototype.slice.call(arguments, 1)
             );
         } else {
-            $.error("Method " + method + " does not exist on jquery.md");
+            throw new Error("Method " + method + " does not exist on jquery.md");
         }
     };
-    // default config
+
     $.md.config = {
         title: null,
         useSideMenu: true,
@@ -28,11 +26,7 @@
 
     $.md.gimmicks = [];
     $.md.stages = [];
-
-    // the location of the main markdown file we display
     $.md.mainHref = "";
-
-    // the in-page anchor that is specified after the !
     $.md.inPageAnchor = "";
 
     $.md.loglevel = {
@@ -43,6 +37,5 @@
         ERROR: 50,
         FATAL: 60
     };
-    // $.md.logThreshold = $.md.loglevel.DEBUG;
     $.md.logThreshold = $.md.loglevel.WARN;
-})(jQuery);
+}
