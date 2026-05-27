@@ -8,3 +8,7 @@ app/components
 md/
 .DS_Store
 .AppleDouble
+test-results/
+playwright-report/
+blob-report/
+.playwright/
