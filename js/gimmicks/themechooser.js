@@ -1,64 +1,35 @@
-(function ($) {
-    "use strict";
-
+export function registerThemechooser() {
     var themes = [
-        {
-            name: "bootstrap",
-            url: "netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css"
-        },
-        {
-            name: "amelia",
-            url: "netdna.bootstrapcdn.com/bootswatch/3.0.0/amelia/bootstrap.min.css"
-        },
-        {
-            name: "cerulean",
-            url: "netdna.bootstrapcdn.com/bootswatch/3.0.0/cerulean/bootstrap.min.css"
-        },
-        {
-            name: "cosmo",
-            url: "netdna.bootstrapcdn.com/bootswatch/3.0.0/cosmo/bootstrap.min.css"
-        },
-        {
-            name: "cyborg",
-            url: "netdna.bootstrapcdn.com/bootswatch/3.0.0/cyborg/bootstrap.min.css"
-        },
-        {
-            name: "flatly",
-            url: "netdna.bootstrapcdn.com/bootswatch/3.0.0/flatly/bootstrap.min.css"
-        },
-        {
-            name: "journal",
-            url: "netdna.bootstrapcdn.com/bootswatch/3.0.0/journal/bootstrap.min.css"
-        },
-        {
-            name: "readable",
-            url: "netdna.bootstrapcdn.com/bootswatch/3.0.0/readable/bootstrap.min.css"
-        },
-        {
-            name: "simplex",
-            url: "netdna.bootstrapcdn.com/bootswatch/3.0.0/simplex/bootstrap.min.css"
-        },
-        {
-            name: "slate",
-            url: "netdna.bootstrapcdn.com/bootswatch/3.0.0/slate/bootstrap.min.css"
-        },
-        {
-            name: "spacelab",
-            url: "netdna.bootstrapcdn.com/bootswatch/3.0.0/spacelab/bootstrap.min.css"
-        },
-        {
-            name: "united",
-            url: "netdna.bootstrapcdn.com/bootswatch/3.0.0/united/bootstrap.min.css"
-        },
-        {
-            name: "yeti",
-            url: "netdna.bootstrapcdn.com/bootswatch/3.0.2/yeti/bootstrap.min.css"
-        }
+        { name: "bootstrap", url: "cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" },
+        { name: "cerulean", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/cerulean/bootstrap.min.css" },
+        { name: "cosmo", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/cosmo/bootstrap.min.css" },
+        { name: "cyborg", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/cyborg/bootstrap.min.css" },
+        { name: "darkly", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/darkly/bootstrap.min.css" },
+        { name: "flatly", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/flatly/bootstrap.min.css" },
+        { name: "journal", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/journal/bootstrap.min.css" },
+        { name: "litera", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/litera/bootstrap.min.css" },
+        { name: "lumen", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/lumen/bootstrap.min.css" },
+        { name: "lux", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/lux/bootstrap.min.css" },
+        { name: "materia", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/materia/bootstrap.min.css" },
+        { name: "minty", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/minty/bootstrap.min.css" },
+        { name: "morph", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/morph/bootstrap.min.css" },
+        { name: "pulse", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/pulse/bootstrap.min.css" },
+        { name: "quartz", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/quartz/bootstrap.min.css" },
+        { name: "sandstone", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/sandstone/bootstrap.min.css" },
+        { name: "simplex", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/simplex/bootstrap.min.css" },
+        { name: "sketchy", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/sketchy/bootstrap.min.css" },
+        { name: "slate", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/slate/bootstrap.min.css" },
+        { name: "solar", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/solar/bootstrap.min.css" },
+        { name: "spacelab", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/spacelab/bootstrap.min.css" },
+        { name: "superhero", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/superhero/bootstrap.min.css" },
+        { name: "united", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/united/bootstrap.min.css" },
+        { name: "vapor", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/vapor/bootstrap.min.css" },
+        { name: "yeti", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/yeti/bootstrap.min.css" },
+        { name: "zephyr", url: "cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/zephyr/bootstrap.min.css" }
     ];
     var useChooser = false;
     var themeChooserGimmick = {
         name: "Themes",
-        version: $.md.version,
         once: function () {
             $.md.linkGimmick(this, "themechooser", themechooser, "skel_ready");
             $.md.linkGimmick(this, "theme", apply_theme);
@@ -80,104 +51,119 @@
                 return t.name === theme.name;
             })[0];
             if (!saved_theme) {
-                log.error("Theme " + name + " not found, removing link");
+                log.error("Theme " + theme.name + " not found, removing link");
                 return;
             }
-            theme = $.extend(theme, saved_theme);
+            theme = Object.assign(theme, saved_theme);
         }
 
-        $('link[rel=stylesheet][href*="netdna.bootstrapcdn.com"]').remove();
+        document.querySelectorAll('link[rel=stylesheet][href*="bootswatch"]').forEach(function(el) {
+            el.remove();
+        });
 
-        // slim instance has no bootstrap hardcoded in
-        var has_default_bootstrap_css = $("style[id*=bootstrap]").length > 0;
+        var has_default_bootstrap_css = document.querySelectorAll("style[id*=bootstrap]").length > 0;
 
         if (theme.name !== "bootstrap" || !has_default_bootstrap_css) {
-            // in devel & fat version the style is inlined, remove it
-            $("style[id*=bootstrap]").remove();
+            document.querySelectorAll("style[id*=bootstrap]").forEach(function (el) {
+                el.remove();
+            });
 
-            $('<link rel="stylesheet" type="text/css">')
-                .attr("href", $.md.prepareLink(theme.url))
-                .appendTo("head");
+            var link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.type = "text/css";
+            link.href = $.md.prepareLink(theme.url);
+            document.head.appendChild(link);
         }
 
-        if (theme.inverse === true) {
-            $("#md-main-navbar").removeClass("navbar-default");
-            $("#md-main-navbar").addClass("navbar-inverse");
-        } else {
-            $("#md-main-navbar").addClass("navbar-default");
-            $("#md-main-navbar").removeClass("navbar-inverse");
+        var navbar = document.getElementById("md-main-navbar");
+        if (navbar) {
+            if (theme.inverse === true) {
+                navbar.classList.remove("navbar-light", "bg-light");
+                navbar.classList.add("navbar-dark", "bg-dark");
+            } else {
+                navbar.classList.add("navbar-light", "bg-light");
+                navbar.classList.remove("navbar-dark", "bg-dark");
+            }
         }
     };
 
-    var apply_theme = function ($links, opt, text) {
-        opt.name = opt.name || text;
-        $links.each(function (i, link) {
-            $.md.stage("postgimmick").subscribe(function (done) {
-                var $link = $(link);
-
-                // only set a theme if no theme from the chooser is selected,
-                // or if the chooser isn't enabled
-                if (window.localStorage.theme === undefined || !useChooser) {
-                    set_theme(opt);
-                }
-
-                done();
-            });
+    var apply_theme = function (links, opt, text, done) {
+    opt.name = opt.name || text;
+    links.forEach(function (link) {
+        $.md.stage("postgimmick").subscribe(function (stageDone) {
+            if (window.localStorage.theme === undefined || !useChooser) {
+                set_theme(opt);
+            }
+            stageDone();
         });
-        $links.remove();
-    };
+    });
+    links.forEach(function(link) { link.remove(); });
+    done();
+};
 
-    var themechooser = function ($links, opt, text) {
-        useChooser = true;
-        $.md.stage("bootstrap").subscribe(function (done) {
-            restore_theme(opt);
-            done();
-        });
+    var themechooser = function (links, opt, text, done) {
+    useChooser = true;
+    $.md.stage("bootstrap").subscribe(function (stageDone) {
+        restore_theme(opt);
+        stageDone();
+    });
 
-        return $links.each(function (i, e) {
-            var $this = $(e);
-            var $chooser = $('<a href=""></a><ul></ul>');
-            $chooser.eq(0).text(text);
+    links.forEach(function (e) {
+            var container = document.createElement("div");
+            container.className = "dropdown";
 
-            $.each(themes, function (i, theme) {
-                var $li = $("<li></li>");
-                $chooser.eq(1).append($li);
-                var $a = $("<a/>")
-                    .text(theme.name)
-                    .attr("href", "")
-                    .click(function (ev) {
-                        ev.preventDefault();
-                        window.localStorage.theme = theme.name;
-                        window.location.reload();
-                    })
-                    .appendTo($li);
+            var toggle = document.createElement("a");
+            toggle.href = "#";
+            toggle.className = "nav-link dropdown-toggle";
+            toggle.setAttribute("data-bs-toggle", "dropdown");
+            toggle.textContent = text;
+            container.appendChild(toggle);
+
+            var menu = document.createElement("ul");
+            menu.className = "dropdown-menu";
+
+            themes.forEach(function (theme) {
+                var li = document.createElement("li");
+                var a = document.createElement("a");
+                a.className = "dropdown-item";
+                a.href = "#";
+                a.textContent = theme.name;
+                a.addEventListener("click", function (ev) {
+                    ev.preventDefault();
+                    window.localStorage.theme = theme.name;
+                    window.location.reload();
+                });
+                li.appendChild(a);
+                menu.appendChild(li);
             });
 
-            $chooser.eq(1).append('<li class="divider" />');
-            var $li = $("<li/>");
-            var $a_use_default = $("<a>Use default</a>");
-            $a_use_default.click(function (ev) {
+            var divider = document.createElement("li");
+            divider.innerHTML = DOMPurify.sanitize('<hr class="dropdown-divider">');
+            menu.appendChild(divider);
+
+            var defaultLi = document.createElement("li");
+            var defaultA = document.createElement("a");
+            defaultA.className = "dropdown-item";
+            defaultA.href = "#";
+            defaultA.textContent = "Use default";
+            defaultA.addEventListener("click", function (ev) {
                 ev.preventDefault();
                 window.localStorage.removeItem("theme");
                 window.location.reload();
             });
-            $li.append($a_use_default);
-            $chooser.eq(1).append($li);
+            defaultLi.appendChild(defaultA);
+            menu.appendChild(defaultLi);
 
-            $chooser.eq(1).append('<li class="divider" />');
-            $chooser
-                .eq(1)
-                .append(
-                    '<li><a href="http://www.bootswatch.com">Powered by Bootswatch</a></li>'
-                );
-            $this.replaceWith($chooser);
-        });
-    };
+            container.appendChild(menu);
+        e.parentNode.replaceChild(container, e);
+    });
+    done();
+};
 
     var restore_theme = function (opt) {
         if (window.localStorage.theme) {
-            opt = $.extend({ name: window.localStorage.theme }, opt);
+            opt = Object.assign({ name: window.localStorage.theme }, opt);
             set_theme(opt);
         }
     };
-})(jQuery);
+}

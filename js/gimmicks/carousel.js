@@ -1,44 +1,65 @@
-(function ($) {
-    "use strict";
-
-    var themeChooserGimmick = {
-        name: "Themes",
-        version: $.md.version,
+export function registerCarousel() {
+    var carouselGimmick = {
+        name: "carousel",
         once: function () {
             $.md.linkGimmick(this, "carousel", carousel);
         }
     };
-    $.md.registerGimmick(themeChooserGimmick);
+    $.md.registerGimmick(carouselGimmick);
 
-    function carousel($link, opt, href) {
-        var $c = $('<div id="myCarousel" class="carousel slide"></div>');
-        var $d = $('<div class="carousel-inner"/>');
-        $c.append('<ol class="carousel-indicators" />');
+    function carousel(link, opt, href, done) {
+        var carouselId = "carousel-" + Math.random().toString(36).substr(2, 9);
+        var container = document.createElement("div");
+        container.id = carouselId;
+        container.className = "carousel slide";
+        container.setAttribute("data-bs-ride", "carousel");
 
-        var imageUrls = [];
-        var i = 0;
-        $.each(href.split(","), function (i, e) {
-            imageUrls.push($.trim(e));
-            $c.find("ol").append(
-                '<li data-target="#myCarousel" data-slide-to="' +
-                    i +
-                    '" class="active" /'
-            );
-            var div;
-            if (i === 0) {
-                div = '<div class="active item"/>';
-            } else {
-                div = '<div class="item"/>';
-            }
-            $d.append($(div).append('<img src="' + e + '"/>'));
+        var indicators = document.createElement("div");
+        indicators.className = "carousel-indicators";
+
+        var inner = document.createElement("div");
+        inner.className = "carousel-inner";
+
+        var images = href.split(",").map(function(e) { return e.trim(); });
+        
+        images.forEach(function(src, i) {
+            var indicator = document.createElement("button");
+            indicator.type = "button";
+            indicator.setAttribute("data-bs-target", "#" + carouselId);
+            indicator.setAttribute("data-bs-slide-to", i.toString());
+            if (i === 0) indicator.className = "active";
+            indicators.appendChild(indicator);
+
+            var item = document.createElement("div");
+            item.className = "carousel-item" + (i === 0 ? " active" : "");
+            
+            var img = document.createElement("img");
+            img.src = src;
+            img.className = "d-block w-100";
+            img.alt = "Slide " + (i + 1);
+            item.appendChild(img);
+            inner.appendChild(item);
         });
-        $c.append($d);
-        $c.append(
-            '<a class="carousel-control left" href="#myCarousel" data-slide="prev">&lsaquo;</a>'
-        );
-        $c.append(
-            '<a class="carousel-control right" href="#myCarousel" data-slide="next">&rsaquo;</a>'
-        );
-        $link.replaceWith($c);
+
+        container.appendChild(indicators);
+        container.appendChild(inner);
+
+        var prevBtn = document.createElement("button");
+        prevBtn.className = "carousel-control-prev";
+        prevBtn.setAttribute("data-bs-target", "#" + carouselId);
+        prevBtn.setAttribute("data-bs-slide", "prev");
+        prevBtn.innerHTML = '<span class="carousel-control-prev-icon"></span>';
+
+        var nextBtn = document.createElement("button");
+        nextBtn.className = "carousel-control-next";
+        nextBtn.setAttribute("data-bs-target", "#" + carouselId);
+        nextBtn.setAttribute("data-bs-slide", "next");
+        nextBtn.innerHTML = '<span class="carousel-control-next-icon"></span>';
+
+        container.appendChild(prevBtn);
+        container.appendChild(nextBtn);
+
+        link.parentNode.replaceChild(container, link);
+        done();
     }
-})(jQuery);
+}

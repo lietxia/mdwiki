@@ -1,4 +1,4 @@
-(function ($) {
+export function registerMath() {
     var mathGimmick = {
         name: "math",
         once: function () {
@@ -7,14 +7,15 @@
     };
     $.md.registerGimmick(mathGimmick);
 
-    function load_mathjax($links, opt, ref) {
+    function load_mathjax($links, opt, ref, done) {
         $links.remove();
         var script = document.createElement("script");
         script.type = "text/javascript";
         script.src = $.md.prepareLink(
-            "cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML",
+            "cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
             { forceSSL: true }
         );
         document.getElementsByTagName("head")[0].appendChild(script);
+        done();
     }
-})(jQuery);
+}
